@@ -1,9 +1,13 @@
 session_name: topdf
 windows:
-  - window_name: haskell
-    layout: main-vertical
-    panes:
-      - shell_command:
-        - cd /home/hippoid/fun/topdf
-    options:
-      main-pane-width: 80
+- layout: main-vertical
+  options:
+    main-pane-width: 80
+  panes:
+  - shell_command:
+    - cd /home/hippoid/fun/topdf
+  window_name: haskell
+- layout: tiled
+  shell_command_before:
+  - cd /home/hippoid/fun/topdf && git status
+  window_name: latex

@@ -1,11 +1,11 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/24.05";
+    nixpkgs.url = "github:nixos/nixpkgs/25.05";
     flake-utils.url = "github:numtide/flake-utils";
   };
   outputs = { nixpkgs, flake-utils, ... }:
     let
-      compiler = "ghc965";
+      compiler = "ghc984";
       docker = pkgs.dockerTools.buildImage {
         name = "topdf";
         config = { Cmd = [ "${topdf}/bin/topdf" ]; };
@@ -27,7 +27,8 @@
           }
         '';
       };
-    in {
+    in
+    {
       packages.${system} = {
         default = topdfW;
         inherit docker;

@@ -38,6 +38,7 @@ magickArgs file (Dirs _ _ tmp) = pack <$> [file, tmp </> newName file]
     newName :: FilePath -> FilePath
     newName z = takeFileName z -<.> "png"
 
+-- new process for each file
 pngToJpg :: Dirs -> ProgressBar () -> Shell ()
 pngToJpg dirs@(Dirs input _ _) pb = do
     jpg <- find (suffix "jpg") input
@@ -46,6 +47,7 @@ pngToJpg dirs@(Dirs input _ _) pb = do
         liftIO (incProgress pb 1)
         inproc "magick" z $ pure . unsafeTextToLine . pack $ jpg
 
+-- new process for each file
 jpgToPdf :: Dirs -> Shell ()
 jpgToPdf (Dirs input output tmp) = do
     png <- fold (sort (find (suffix "png") tmp)) Fold.list
