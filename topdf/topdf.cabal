@@ -4,21 +4,33 @@ version:       0.1.0.0
 build-type:    Simple
 
 common warnings
-  ghc-options:        -Wall
-  default-language:   Haskell2010
-  default-extensions: OverloadedStrings
+  ghc-options:      -Wall
+  default-language: Haskell2010
   build-depends:
-    , base                   ^>=4.19.0.0
+    , base                  ^>=4.19.2.0
     , directory
     , filepath
-    , foldl
     , optparse-applicative
-    , terminal-progress-bar
-    , text
-    , turtle
+    , process
 
-  hs-source-dirs:     .
+library
+  import:          warnings
+  exposed-modules: CLIArgs
+  hs-source-dirs:  src
 
 executable topdf
-  import:  warnings
-  main-is: ToPdf.hs
+  import:         warnings
+  main-is:        Main.hs
+  build-depends:  topdf
+  hs-source-dirs: app
+
+test-suite tests
+  import:         warnings
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is:        Main.hs
+  build-depends:
+    , base         ^>=4.19.2.0
+    , tasty
+    , tasty-hunit
+    , topdf
